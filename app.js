@@ -333,8 +333,8 @@ var MI={
 };
 var MENU=[['info','GUIDE','練習試合の概要','日程・会場・試合の方法・参加チーム']];
 function viewMenu(){
-  var it=[['info','About','練習試合の概要','日程・会場・試合の方法'],['sched','Schedule','タイムスケジュール','全'+NPRE+'試合の時間割'],['league','Standings','順位・対戦表','累計とクールごとの順位'],['tour','Match-up','相性チェック','相手ごとの勝ち負け'],['@share','Share','このページをシェア','URL・QRコード'],['login','Staff','管理者ログイン','結果を入力する方へ']];
-  return '<div class="jmenu"><p class="jm-h">MENU</p>'+it.map(function(m,i){var sh=m[0]==='@share';return '<button type="button" class="jm" '+(sh?'data-share':'data-tab="'+m[0]+'"')+' style="--d:'+(i*60)+'ms"><span class="jm-no">'+(i+1)+'</span><span class="jm-t"><em>'+m[1]+'</em><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="jm-ar">›</span></button>'}).join('')+'</div>';
+  var it=[['info','About','練習試合の概要','日程・会場・試合の方法'],['sched','Schedule','タイムスケジュール','全'+NPRE+'試合の時間割'],['league','Standings','順位・対戦表','累計とクールごとの順位'],['tour','Match-up','相性チェック','相手ごとの勝ち負け'],['@share','Share','このページをシェア','URL・QRコード'],['@guide','Guide','使い方ガイド','見方と結果の入力（PDF）'],['login','Staff','管理者ログイン','結果を入力する方へ']];
+  return '<div class="jmenu"><p class="jm-h">MENU</p>'+it.map(function(m,i){var sh=m[0]==='@share';var inner='<span class="jm-no">'+(i+1)+'</span><span class="jm-t"><em>'+m[1]+'</em><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="jm-ar">›</span>';if(m[0]==='@guide')return '<a class="jm" href="guide/guide.pdf" target="_blank" rel="noopener" style="--d:'+(i*60)+'ms">'+inner+'</a>';return '<button type="button" class="jm" '+(sh?'data-share':'data-tab="'+m[0]+'"')+' style="--d:'+(i*60)+'ms"><span class="jm-no">'+(i+1)+'</span><span class="jm-t"><em>'+m[1]+'</em><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="jm-ar">›</span></button>'}).join('')+'</div>';
 }
 /* ---------- 管理者 ---------- */
 function allMatches(C){var out=PM.slice();tourMatches(C).forEach(function(m){if(!m.sets){out.push(m);return}
@@ -365,12 +365,12 @@ function entryLine(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.k
    '<span class="n">'+(ok?esc(m.b):'<em>'+esc(m.off?'':(m.pb||'未確定'))+'</em>')+'</span>'+
    (m.kind==='tour'?'<span class="vin e5v'+(tie?' on':'')+'">'+numIn(m,k,'fa',tie,'Vポイント後の左',' vnum')+numIn(m,k,'fb',tie,'Vポイント後の右',' vnum')+'<i class="vl" hidden></i></span>':'<span class="na">引分可</span>')+
    '<span class="op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+(ok?'':' disabled')+'>'+(st==='saved'?'済':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1">消</button>':'')+'</span></div>'}
-function viewHidden(){return hero()+'<div class="card hidden-c"><div class="hc-ic">⏳</div><h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会要項・過去大会などは、下の「MENU」からご覧いただけます。</p></div>'}
+function viewHidden(){return hero()+'<div class="card hidden-c"><div class="hc-ic">⏳</div><h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">練習試合の概要やタイムスケジュールは、下の「MENU」からご覧いただけます。</p></div>'}
 function hideCard(){return '<div class="card hidecard'+(state.hide?' on':'')+'"><div class="hd-row"><div><h2>一般の方への結果表示</h2><p class="note">'+(state.hide?'<b>現在：止めています。</b>一般の方には「ただいま結果を集計しております」の画面が出ています。管理者には今までどおりすべて表示されます。':'<b>現在：表示中。</b>結果に間違いがあったときなどは「表示を止める」を押すと、一般の方には「集計しております」の画面だけが出ます。')+'</p></div><button type="button" class="btn '+(state.hide?'primary':'')+'" data-hide="'+(state.hide?'0':'1')+'">'+(state.hide?'表示を再開する':'表示を止める')+'</button></div></div>'}
 function viewEntry(C){
   var ms=allMatches(C),need=ms.filter(function(m){return !m.off}),n=need.filter(function(m){return sc(m.key)}).length;
   var list=need.filter(function(m){return (!ecourt||m.court===ecourt)&&(efil==='pre'?m.kind==='pre':efil==='tour'?m.kind==='tour':efil==='todo'?!sc(m.key):true)});
-  var h='<div class="card"><h2>結果の入力</h2><div class="progress"><b style="width:'+(n/need.length*100).toFixed(1)+'%"></b></div><p class="note">入力済み '+n+' / '+need.length+'。数字は試合終了時の内野人数です。準決勝・決勝はセットごとに入力します（第3セットは1-1のときだけ）。決勝トーナメントで同点のときは、Vポイント後の最終の数字も入れてください。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存して次の試合へ進みます（2〜9と0は自動で右の欄へ。10以上は「1」に続けてもう1桁）。↑↓キーで移動できます。')+'</p>'+
+  var h='<div class="card"><h2>結果の入力</h2><div class="progress"><b style="width:'+(n/need.length*100).toFixed(1)+'%"></b></div><p class="note">入力済み '+n+' / '+need.length+'。数字は試合終了時の内野人数です。同点（引き分け）もそのまま入力できます。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存して次の試合へ進みます（2〜9と0は自動で右の欄へ。10以上は「1」に続けてもう1桁）。↑↓キーで移動できます。')+'</p>'+
    seg('efil',efil,[['all','すべて'],['todo','未入力だけ']])+'</div>';
   if(wideEntry()&&!ecourt){
     var rowsN=[];list.forEach(function(m){if(rowsN.indexOf(m.row)<0)rowsN.push(m.row)});
@@ -446,7 +446,7 @@ function render(){
    '<header class="top"><div class="wrap"><button type="button" class="hlg sc-logo" data-tab="top" aria-label="速報（トップ）へ戻る">Besttwelve</button><div class="tt"><b>Besttwelve 練習試合<span class="xs">12.19 釜屋</span></b><span><i class="live'+(online?' on':'')+'"></i>'+(online?'LIVE':'速報')+(lastSync?'<em class="sync">'+lastSync+'更新</em>':'')+(VIS?'<b class="vis">👀 '+Number(VIS.total).toLocaleString('ja-JP')+'</b>':'')+'</span></div>'+
    '<button type="button" class="hbtn" data-share aria-label="このページをシェア">'+ICON.share+'</button>'+
    '<div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
-   (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中'+(state.hide?'（一般の方への結果表示：停止中）':'')+'</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
+   (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中'+(state.hide?'（一般の方への結果表示：停止中）':'')+'</span><a class="guide-l" href="guide/guide.pdf" target="_blank" rel="noopener">使い方ガイド</a><button type="button" id="logout">ログアウト</button></div></div>':'')+
    '<main><div class="wrap">'+(SUBT.indexOf(tab)>=0?'<button type="button" class="back" data-tab="menu">‹ MENUへ戻る</button>':'')+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
    '<footer><div class="wrap"><span class="credit">主催：Besttwelve</span>'+(isAdmin()?'':'<button type="button" class="linkbtn" data-tab="login">管理者ログイン</button>')+'</div></footer>'+
    '<nav class="bottomnav" aria-label="メニュー"><div class="in">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]||(t[0]==='menu'&&SUBT.indexOf(tab)>=0)?' aria-current="page"':'')+'>'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</div></nav>';
