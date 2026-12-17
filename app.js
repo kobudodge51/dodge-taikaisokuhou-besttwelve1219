@@ -125,7 +125,7 @@ function matchCard(m,opt){
   if(m.kind==='pre'){v=sc(m.key);aw=v?(v.a>v.b?true:v.b>v.a?false:null):null}
   var hl=pick&&(m.a===pick||m.b===pick);
   function side(n,s){var w=aw===(s==='a'),dr=v&&v.a===v.b;
-    return '<div class="vs-s'+(w?' w':'')+(dr?' dr':'')+(pick&&n===pick?' me':'')+'" style="--tc:'+tcol(n)+'"><div class="vs-n"><span class="nm">'+esc(n)+'</span><span class="pf">'+esc(fr(n))+'</span></div><b class="vs-sc">'+(v?v[s]:'–')+'</b>'+(w?'<span class="wtag">WIN</span>':'')+'</div>'}
+    return '<div class="vs-s s'+s+(w?' w':'')+(dr?' dr':'')+(pick&&n===pick?' me':'')+'" style="--tc:'+tcol(n)+'"><div class="vs-n"><span class="nm">'+esc(n)+'</span><span class="pf">'+esc(fr(n))+'</span></div><b class="vs-sc">'+(v?v[s]:'–')+'</b>'+(w?'<span class="wtag">WIN</span>':'')+'</div>'}
   var st=opt.st||(v?['done','終了']:null);
   return '<div class="mc vsc'+(hl?' hl':'')+(opt.now?' now':'')+'" style="--ta:'+tcol(m.a)+';--tb:'+tcol(m.b)+'"><div class="vs-h"><span class="ck">'+CL(m.lg)+'</span><b>#'+m.row+'</b><span class="nth">（'+m.row+'試合目）</span><b class="tm">'+m.time+'</b>'+(st?'<span class="stt '+st[0]+'">'+st[1]+'</span>':'')+'</div>'+
     '<div class="vs-g">'+side(m.a,'a')+'<span class="vs-x">VS</span>'+side(m.b,'b')+'</div>'+(v&&v.a===v.b?'<div class="mx">引き分け</div>':'')+'</div>';
