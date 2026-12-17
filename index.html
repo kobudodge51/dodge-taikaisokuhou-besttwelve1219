@@ -23,20 +23,19 @@ window.PK_CONFIG = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Yellowtail&family=Shippori+Mincho:wght@700&family=Cinzel:wght@700&family=Bebas+Neue&display=swap">
-<link rel="stylesheet" href="style.css?v=20261217g">
+<link rel="stylesheet" href="style.css?v=20261217h">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="vbg" aria-hidden="true"></div><div id="veil" aria-hidden="true"></div>
 <div id="op" aria-hidden="true"><div class="op-fx"></div><div class="op-t"><em>PRACTICE MATCH</em><b>Besttwelve</b><span>LIVE SCORE</span><small>2026.12.19 SAT | KAMAYA</small></div><button type="button" class="skip">SKIP ▸</button></div>
 <script>(function(){var el=document.getElementById('op');if(!el)return;
-var P=['movie','nflx','thunder','game','glitch'],R=Math.random,p=P[Math.floor(R()*P.length)],i,h='';
+var P=['movie','nflx','thunder','glitch'],R=Math.random,p=P[Math.floor(R()*P.length)],i,h='';
 try{var q=location.search.match(/intro=(\w+)/);if(q){if(q[1]==='none'){el.remove();return}if(P.indexOf(q[1])>=0)p=q[1]}}catch(e){}
 el.className='o-'+p;var fx=el.querySelector('.op-fx');
 if(p==='movie')h='<i class="lb t"></i><i class="lb b"></i><i class="flare"></i><p class="cap">BESTTWELVE PICTURES PRESENTS</p>';
 if(p==='nflx'){for(i=0;i<14;i++)h+='<i class="stp" style="left:'+(i*7.2)+'%;--c:'+['#2F6BFF','#1740C8','#D9B47A','#8DB4FF','#0A1E6E'][i%5]+';--d:'+(i*.03).toFixed(2)+'s"></i>';h+='<b class="bb">B</b>'}
 if(p==='thunder')h='<svg class="bolt" viewBox="0 0 100 300"><path d="M60 0 L25 140 L55 140 L30 300 L85 110 L55 110 L80 0Z"/></svg><svg class="bolt b2" viewBox="0 0 100 300"><path d="M60 0 L25 140 L55 140 L30 300 L85 110 L55 110 L80 0Z"/></svg><i class="fl"></i>';
-if(p==='game')h='<p class="r1">ROUND 1</p><p class="ft">FIGHT!</p><i class="fl"></i>';
 if(p==='glitch')h='<i class="scan"></i>';
 fx.innerHTML=h;
 document.documentElement.style.overflow='hidden';var done=false;
@@ -44,10 +43,10 @@ function end(){if(done)return;done=true;el.classList.add('out');document.documen
 el.addEventListener('click',end);requestAnimationFrame(function(){el.classList.add('go')});setTimeout(end,4300)})();</script>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="data.js?v=20261217g"></script>
-<script src="app.js?v=20261217g"></script>
+<script src="data.js?v=20261217h"></script>
+<script src="app.js?v=20261217h"></script>
 <script src="vendor/three.min.js" defer></script>
 <script src="vendor/vanta.fog.min.js" defer></script>
-<script defer src="bg.js?v=20261217g"></script>
+<script defer src="bg.js?v=20261217h"></script>
 </body>
 </html>
