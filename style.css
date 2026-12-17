@@ -1072,3 +1072,4 @@ a.jm{text-decoration:none;color:inherit}
 :root[data-theme="light"] .vs-s.dr .vs-sc{color:#8A6A1C}
 :root[data-theme="light"] .vs-sc{color:#7A86A8}
 @media (min-width:600px){.vs-s.sa .vs-n{flex-direction:row!important;justify-content:flex-end}.vs-s.sa .vs-n .pf{order:-1!important}}
+.tl .vs-h .ck{display:none}
