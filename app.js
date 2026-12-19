@@ -180,12 +180,12 @@ function viewSched(C){
   h+='<div class="sc-sep"><span>10:00</span>開場</div>';
   var lc='';
   all.forEach(function(m){
-    if(m.time==='13:00')h+='<div class="sc-sep brk"><span>12:15〜13:00</span>お昼ごはん</div>';
-    if(m.time==='15:15')h+='<div class="sc-sep brk"><span>15:00〜15:15</span>小休憩</div>';
+    if(m.time==='13:06')h+='<div class="sc-sep brk"><span>12:06〜13:06</span>昼休憩（1時間）</div>';
+    if(m.time==='15:02')h+='<div class="sc-sep brk"><span>14:42〜15:02</span>休憩（20分）</div>';
     if(m.lg!==lc){lc=m.lg;h+='<div class="cool-h"><span>'+CL(m.lg)+'</span></div>'}
     var show=!pick||m.a===pick||m.b===pick;
     h+='<div class="tl-i'+(show?'':' far')+'"><div class="tl-t"><b>'+m.time+'</b><small>〜'+end8(m.time)+'</small></div>'+matchCard(m,{now:nx[m.key]})+'</div>'});
-  h+='<div class="sc-sep free"><span>'+Z.FREE+'〜16:45</span>フリー（予備）</div><div class="sc-sep end"><span>17:00</span>解散</div></div>';
+  h+='<div class="sc-sep end"><span>16:38</span>試合終了</div></div>';
   return h;
 }
 function end8(t){var p=t.split(':'),x=+p[0]*60+(+p[1])+8;return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
@@ -274,7 +274,7 @@ function viewTour(C){
 function viewInfo(){
   function ul(a){return '<ul class="rules">'+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
   return '<div class="card"><h2>練習試合の概要</h2><dl class="info"><dt>日にち</dt><dd>2026年12月19日（土）</dd><dt>主催</dt><dd>Besttwelve</dd><dt>会場</dt><dd>釜屋健康増進センター（今田町）</dd><dt>コート</dt><dd>1面</dd><dt>参加チーム</dt><dd>'+TEAMS.map(function(n){return esc(n)+'（'+esc(fr(n))+'）'}).join('、')+'</dd></dl></div>'+
-  '<div class="card"><h2>当日の流れ</h2><ol class="flow">'+[['10:00','開場',''],['10:30','試合開始','午前 13試合'],['12:15','お昼ごはん','〜13:00'],['13:00','試合再開','午後① 15試合'],['15:00','小休憩','〜15:15'],['15:15','試合再開','午後② 8試合・'+Z.FREE+'からフリー（予備）'],['16:45','試合終了',''],['17:00','解散','']].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></li>'}).join('')+'</ol></div>'+
+  '<div class="card"><h2>当日の流れ</h2><ol class="flow">'+[['10:00','開場',''],['10:30','試合開始','第1・第2クール 12試合'],['12:06','昼休憩','〜13:06（1時間）'],['13:06','試合再開','第3・第4クール 12試合'],['14:42','休憩','〜15:02（20分）'],['15:02','試合再開','第5・第6クール 12試合'],['16:38','試合終了','']].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></li>'}).join('')+'</ol></div>'+
   '<div class="card"><h2>試合の方法</h2>'+ul(['1試合8分。全チームが総当たりで1周するのを「1クール」とし、'+LKEYS.length+'クール（全'+NPRE+'試合）行う。','結果は試合終了時に残った内野の人数で決める。','クールごとの順位と、全試合の累計順位を出す。','順位は 勝ち数 → 引き分け数 → 内野人数の合計（多い方）→ 相手の内野人数の合計（少ない方）の順。'])+'</div>';
 }
 /* ---------- 過去大会（日本ドッジボール協会の大会ページより） ---------- */
