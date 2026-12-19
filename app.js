@@ -333,7 +333,7 @@ var MI={
 };
 var MENU=[['info','GUIDE','練習試合の概要','日程・会場・試合の方法・参加チーム']];
 function viewMenu(){
-  var it=[['info','About','練習試合の概要','日程・会場・試合の方法'],['sched','Schedule','タイムスケジュール','全'+NPRE+'試合の時間割'],['league','Standings','順位・対戦表','累計とクールごとの順位'],['tour','Match-up','相性チェック','相手ごとの勝ち負け'],['@share','Share','このページをシェア','URL・QRコード'],['@guide','Guide','使い方ガイド','見方と結果の入力（PDF）'],['login','Staff','管理者ログイン','結果を入力する方へ']];
+  var it=[['info','About','練習試合の概要','日程・会場・試合の方法'],['sched','Schedule','タイムスケジュール','全'+NPRE+'試合の時間割'],['league','Standings','順位・対戦表','累計とクールごとの順位'],['@share','Share','このページをシェア','URL・QRコード'],['@guide','Guide','使い方ガイド','見方と結果の入力（PDF）'],['login','Staff','管理者ログイン','結果を入力する方へ']];if(isAdmin())it.splice(3,0,['tour','Match-up','相性チェック（管理者のみ）','相手ごとの勝ち負け']);
   return '<div class="jmenu"><p class="jm-h">MENU</p>'+it.map(function(m,i){var sh=m[0]==='@share';var inner='<span class="jm-no">'+(i+1)+'</span><span class="jm-t"><em>'+m[1]+'</em><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="jm-ar">›</span>';if(m[0]==='@guide')return '<a class="jm" href="guide/guide.pdf" target="_blank" rel="noopener" style="--d:'+(i*60)+'ms">'+inner+'</a>';return '<button type="button" class="jm" '+(sh?'data-share':'data-tab="'+m[0]+'"')+' style="--d:'+(i*60)+'ms"><span class="jm-no">'+(i+1)+'</span><span class="jm-t"><em>'+m[1]+'</em><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="jm-ar">›</span></button>'}).join('')+'</div>';
 }
 /* ---------- 管理者 ---------- */
@@ -435,10 +435,11 @@ function toast(t){var el=document.querySelector('.toast');if(!el){el=document.cr
 function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
+  if(tab==='tour'&&!isAdmin())tab='top';
   var th=document.documentElement.getAttribute('data-theme');
   var HID=state.hide&&!isAdmin()&&['top','sched','league','tour'].indexOf(tab)>=0;
   var body=HID?viewHidden():tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='tour'?viewTour(C):tab==='info'?viewInfo():tab==='menu'?viewMenu():tab==='past'?viewPast():tab==='sns'?viewSns():tab==='support'?viewSupport():tab==='entry'?hideCard()+viewEntry(C):tab==='login'?viewLogin():viewTop(C);
-  var tabs=[['top','速報',ICON.top],['sched','日程',ICON.sched],['league','順位',ICON.league],['tour','相性',ICON.tour],['menu','MENU',ICON.menu]];
+  var tabs=[['top','速報',ICON.top],['sched','日程',ICON.sched],['league','順位',ICON.league]].concat(isAdmin()?[['tour','相性',ICON.tour]]:[]).concat([['menu','MENU',ICON.menu]]);
   if(isAdmin())tabs.push(['entry','入力',ICON.entry]);
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null;
   document.body.classList.toggle('wide',tab==='sched'||tab==='entry');
